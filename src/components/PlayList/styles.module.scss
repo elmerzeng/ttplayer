@@ -37,6 +37,18 @@
         background: #5f6282;
         border: 1px solid white;
       }
+
+      &.empty {
+        cursor: default;
+        color: #8f91b0;
+        border-bottom: 1px solid transparent;
+      }
+
+      &.empty:hover {
+        background: transparent;
+        border: 1px solid transparent;
+        color: #8f91b0;
+      }
     }
   }
 

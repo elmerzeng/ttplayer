@@ -4,14 +4,16 @@ import {PlayListItem} from "../../constants";
 
 interface Props {
   playList: PlayListItem[];
-  playItem: PlayListItem;
+  playItem?: PlayListItem | null;
   setPlayIndex: (playIndex: number) => void;
+  emptyText?: string;
   // onUpload: ReactEventHandler<HTMLInputElement>;
 }
 
 const PlayList: FC<Props> = (props) => {
   // const { playList, playItem, setPlayIndex, onUpload } = props;
-  const { playList, playItem, setPlayIndex } = props;
+  const { playList, playItem, setPlayIndex, emptyText } = props;
+  const emptyMessage = emptyText ?? '暂无歌曲';
 
       // <div className={styles.uploader}>
       //   <label>
@@ -23,11 +25,21 @@ const PlayList: FC<Props> = (props) => {
   return (
     <div className={styles.listWrapper}>
       <ul className={styles.list}>
-        {playList.map((audio, index) => (
-          <li key={audio.url} className={playItem.url === audio.url ? styles.active : undefined} onClick={() => setPlayIndex(index)}>
-            {index + 1}. {audio.name}
+        {playList.length ? (
+          playList.map((audio, index) => (
+            <li
+              key={audio.url}
+              className={playItem?.url === audio.url ? styles.active : undefined}
+              onClick={() => setPlayIndex(index)}
+            >
+              {index + 1}. {audio.name}
+            </li>
+          ))
+        ) : (
+          <li className={styles.empty}>
+            {emptyMessage}
           </li>
-        ))}
+        )}
       </ul>
     </div>
   )

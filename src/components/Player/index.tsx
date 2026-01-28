@@ -5,11 +5,13 @@ import {PlayListItem} from "../../constants";
 interface Props {
   onPlay: () => void;
   onPause: () => void;
-  playItem: PlayListItem;
+  playItem?: PlayListItem | null;
 }
 
 const Player = React.forwardRef((props: Props, audioRef: Ref<HTMLAudioElement>) => {
   const { playItem, onPlay, onPause } = props;
+  const audioSrc = playItem?.url ?? '';
+  const shouldAutoPlay = Boolean(audioSrc);
 
   return (
     <div className={styles.player}>
@@ -17,7 +19,15 @@ const Player = React.forwardRef((props: Props, audioRef: Ref<HTMLAudioElement>) 
         <canvas id="canvas" width={500} height={300}/>
       </div>
       <div className={styles.controls}>
-        <audio ref={audioRef} src={playItem.url} onPlay={onPlay} onPause={onPause} controls autoPlay crossOrigin="anonymous" />
+        <audio
+          ref={audioRef}
+          src={audioSrc}
+          onPlay={onPlay}
+          onPause={onPause}
+          controls
+          autoPlay={shouldAutoPlay}
+          crossOrigin="anonymous"
+        />
       </div>
     </div>
   )
