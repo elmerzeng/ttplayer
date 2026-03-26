@@ -1,0 +1,24 @@
+# CoreDNS configuration using etcd plugin (SkyDNS format).
+# Update zone / endpoints to match your environment.
+
+example.org {
+    errors
+    log
+    health :8080
+    ready :8181
+
+    etcd example.org {
+        path /skydns
+        endpoint http://127.0.0.1:2379
+        # If etcd has no answer for this zone, continue to next plugin.
+        fallthrough
+    }
+
+    cache 30
+    loadbalance
+}
+
+. {
+    forward . 8.8.8.8 1.1.1.1
+    cache 30
+}
