@@ -20,12 +20,21 @@ const App: FC = () => {
 
   const onPlay = async () => {
     if (audioRef.current) {
-      stopVisualize();
-      await audioRef.current.play();
-      // https://stackoverflow.com/a/48623627
-      const audioEle = audioRef.current as any
-      const stream = audioEle.mozCaptureStream ? audioEle.mozCaptureStream() : audioEle.captureStream();
-      visualize(stream)
+      try {
+        stopVisualize();
+        await audioRef.current.play();
+        // https://stackoverflow.com/a/48623627
+        const audioEle = audioRef.current as any
+        const stream = audioEle.mozCaptureStream ? audioEle.mozCaptureStream() : audioEle.captureStream();
+        visualize(stream)
+      } catch (e: any) {
+        // The play() promise rejects with AbortError when the audio element
+        // is unmounted (e.g. switching tracks via the playlist) before
+        // playback actually starts. That's expected — not a real error.
+        if (e?.name !== 'AbortError') {
+          throw e;
+        }
+      }
     }
   }
 

@@ -46,5 +46,12 @@
   },
   "devDependencies": {
     "gh-pages": "^3.2.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "core-js",
+      "core-js-pure",
+      "node-sass"
+    ]
   }
 }
